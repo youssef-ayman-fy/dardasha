@@ -440,7 +440,16 @@ function serveStatic(req, res, pathname) {
   });
 }
 
-function baseUrl(req) { return (process.env.PUBLIC_URL || `http://${req.headers.host || 'localhost'}`).replace(/\/$/, ''); }
+function proto(req) {
+  const forwarded = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  if (forwarded === 'https' || forwarded === 'http') return forwarded;
+  return req.socket && req.socket.encrypted ? 'https' : 'http';
+}
+
+function baseUrl(req) {
+  if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.replace(/\/$/, '');
+  return `${proto(req)}://${req.headers.host || 'localhost'}`;
+}
 
 function roomPage(req, res, room) {
   const base = baseUrl(req);
