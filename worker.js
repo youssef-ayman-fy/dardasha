@@ -3,12 +3,12 @@ import STATIC from './static.js';
 import { censor, isSpam, validNickname } from './moderation.js';
 
 const ROOMS = [
-  { id: 'general', name: 'الدردشة العامة', desc: 'اتكلم في أي حاجة', topic: 'قول حاجة حلوة حصلتلك النهاردة', tags: ['دردشة', 'شات عربي', 'تعارف'] },
-  { id: 'sport', name: 'كورة', desc: 'ماتشات وتحليلات', topic: 'مين أحسن لاعب في الدوري المصري دلوقتي؟', tags: ['كورة', 'الدوري المصري', 'الأهلي', 'الزمالك'] },
-  { id: 'feelings', name: 'فضفضة', desc: 'اتكلم براحتك', topic: 'إيه الحاجة اللي مضايقاك ومش قلتلها لحد؟', tags: ['فضفضة', 'دعم نفسي'] },
-  { id: 'exams', name: 'امتحانات', desc: 'مذاكرة وأسئلة', topic: 'إيه أصعب مادة عندك؟', tags: ['امتحانات', 'ثانوية عامة', 'مذاكرة'] },
-  { id: 'dala3', name: 'دلع', desc: 'كلام لطيف وضحك', topic: 'إيه أحلى كومبليمنت سمعته؟', tags: ['دلع', 'ضحك'] },
-  { id: 'food', name: 'أكل', desc: 'أكلات ومطاعم', topic: 'إيه أحسن أكلة أكلتها الأسبوع ده؟', tags: ['أكل', 'مطاعم', 'وصفات'] },
+  { id: 'general', emoji: '💬', name: 'الدردشة العامة', desc: 'اتكلم في أي حاجة', topic: 'قول حاجة حلوة حصلتلك النهاردة', tags: ['دردشة', 'شات عربي', 'تعارف'] },
+  { id: 'sport', emoji: '⚽', name: 'كورة', desc: 'ماتشات وتحليلات', topic: 'مين أحسن لاعب في الدوري المصري دلوقتي؟', tags: ['كورة', 'الدوري المصري', 'الأهلي', 'الزمالك'] },
+  { id: 'feelings', emoji: '💭', name: 'فضفضة', desc: 'اتكلم براحتك', topic: 'إيه الحاجة اللي مضايقاك ومش قلتلها لحد؟', tags: ['فضفضة', 'دعم نفسي'] },
+  { id: 'exams', emoji: '📚', name: 'امتحانات', desc: 'مذاكرة وأسئلة', topic: 'إيه أصعب مادة عندك؟', tags: ['امتحانات', 'ثانوية عامة', 'مذاكرة'] },
+  { id: 'dala3', emoji: '🍬', name: 'دلع', desc: 'كلام لطيف وضحك', topic: 'إيه أحلى كومبليمنت سمعته؟', tags: ['دلع', 'ضحك'] },
+  { id: 'food', emoji: '🍕', name: 'أكل', desc: 'أكلات ومطاعم', topic: 'إيه أحسن أكلة أكلتها الأسبوع ده؟', tags: ['أكل', 'مطاعم', 'وصفات'] },
 ];
 const ROOM_IDS = new Set(ROOMS.map((r) => r.id));
 const roomById = (id) => ROOMS.find((r) => r.id === id);
@@ -143,7 +143,7 @@ export class Chat {
     return [...this.clients.values()].filter((c) => c.roomId === roomId && c.writer);
   }
   roomList() {
-    return ROOMS.map((r) => ({ id: r.id, name: r.name, emoji: '', desc: r.desc, topic: r.topic, online: this.roomMembers(r.id).length }));
+    return ROOMS.map((r) => ({ id: r.id, name: r.name, emoji: r.emoji, desc: r.desc, topic: r.topic, online: this.roomMembers(r.id).length }));
   }
   send(client, event, data) {
     if (!client || !client.writer) return;
