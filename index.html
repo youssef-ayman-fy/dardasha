@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دردشة — غرف شات عربية مجانية من غير تسجيل</title>
+<meta name="description" content="دردشة عربية مجانية بالاسم المستعار. غرف عامة بكورة وفضفضة وامتحانات وأكل، ومحادثة عشوائية مع غريب. من غير تسجيل ولا إيميل.">
+<meta name="theme-color" content="#0a0d14">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دردشة">
+<meta property="og:title" content="دردشة — غرف شات عربية مجانية">
+<meta property="og:description" content="ادخل باسم مستعار واتكلم مع ناس أونلاين دلوقتي. مجانًا ومن غير تسجيل.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== الترحيب ===== -->
+  <section id="view-welcome" class="view active">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <header class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.6-.7L3 21l1.9-5.3a8 8 0 0 1-1-3.9A8.4 8.4 0 0 1 12.4 3 8.4 8.4 0 0 1 21 11.5z"/><circle cx="8.5" cy="11.5" r="1" fill="#22d3ee" stroke="none"/><circle cx="12.5" cy="11.5" r="1" fill="#22d3ee" stroke="none"/><circle cx="16.5" cy="11.5" r="1" fill="#22d3ee" stroke="none"/></svg></div>
+      <h1>دردشة</h1>
+      <p class="tag">غرف شات عربية مجانية — بالاسم المستعار، من غير تسجيل.</p>
+    </header>
+
+    <form id="join-form" class="card join-card" novalidate>
+      <label class="field">
+        <span>اسمك المستعار</span>
+        <div class="nick-row">
+          <input id="nick" type="text" maxlength="20" placeholder="مثال: قهوجي التحرير" autocomplete="nickname" required>
+          <button id="dice" class="icon-btn" type="button" title="اسم تاني"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+        </div>
+      </label>
+
+      <label class="check">
+        <input id="adult" type="checkbox">
+        <span>عمري 18 سنة أو أكتر، وأوافق على القواعد: ممنوع المحتوى الجنسي أو التحرش أو السبام.</span>
+      </label>
+
+      <button id="join-btn" class="btn primary" type="submit">ابدأ الدردشة</button>
+      <p class="hint">مفيش إيميل ومفيش تسجيل. الرسايل في الذاكرة بس ومش بتتخزن.</p>
+    </form>
+
+    <ul class="stats">
+      <li><strong id="w-online">0</strong><span>متصل الآن</span></li>
+      <li><strong>6</strong><span>غرف</span></li>
+      <li><strong>∞</strong><span>مجاني</span></li>
+    </ul>
+
+    <footer class="foot">
+      <span>18+</span>
+      <a href="/privacy.html">القواعد والخصوصية</a>
+    </footer>
+  </section>
+
+  <!-- ===== الرئيسية ===== -->
+  <section id="view-home" class="view">
+    <header class="topbar">
+      <div class="me">
+        <span class="avatar" id="me-avatar">؟</span>
+        <div>
+          <strong id="me-nick">—</strong>
+          <small><b id="online-count">0</b> متصل الآن</small>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn ghost small" type="button">خروج</button>
+    </header>
+
+    <div class="scroll">
+      <button id="random-card" class="card random-card" type="button">
+        <span class="random-emoji"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg></span>
+        <span class="random-text">
+          <strong>دردشة مع غريب</strong>
+          <small>محادثة فردية عشوائية، ٦٠ ثانية تحدد لو هتكملوا.</small>
+        </span>
+        <span class="arrow">←</span>
+      </button>
+
+      <button id="luck-btn" class="card luck-card" type="button">
+        <span class="luck-label"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-3-1-6-2-6-5a3 3 0 0 1 6 0c0-3 3-4 5-2s1 5-2 6c3 1 4 3 2 5s-5 1-6-2c-1 3-4 4-5 2s0-4 2-5"/><path d="M12 12v9"/></svg> جرّب حظك</span>
+        <small>غرفة وموضوع عشوائي على طول</small>
+      </button>
+
+      <h3 class="section-title">الغرف العامة <span id="strangers-note" class="muted"></span></h3>
+      <ul id="rooms-list" class="rooms"></ul>
+
+      <p class="notice">بتحب تبلّغ عن حد؟ دوس على رسالته واختار «بلاغ». البلاغات بتتسجل وبتتراجع.</p>
+    </div>
+  </section>
+
+  <!-- ===== الشات ===== -->
+  <section id="view-chat" class="view">
+    <header class="chatbar">
+      <button id="back-btn" class="icon-btn" type="button" aria-label="رجوع">→</button>
+      <div class="chat-title">
+        <strong id="chat-title">الغرفة</strong>
+        <small id="chat-sub">—</small>
+      </div>
+      <span id="timer-chip" class="timer-chip hidden">٦٠</span>
+      <div class="chat-actions">
+        <button id="invite-btn" class="pill-btn" type="button" title="اعزم صاحبك">اعزم</button>
+        <button id="skip-btn" class="pill-btn hidden" type="button" title="غريب جديد">التالي</button>
+        <button id="leave-btn" class="icon-btn" type="button" title="خروج">✕</button>
+      </div>
+    </header>
+
+    <div id="poll" class="poll hidden">
+      <button id="poll-toggle" class="poll-head" type="button">
+        <span class="poll-q" id="poll-q">سؤال اليوم</span>
+        <span class="poll-count" id="poll-count"></span>
+        <span class="poll-chev">⌄</span>
+      </button>
+      <div id="poll-body" class="poll-body hidden"></div>
+    </div>
+
+    <div id="messages" class="messages" aria-live="polite"></div>
+
+    <div id="timeup" class="timeup hidden">
+      <p>خلصت الـ ٦٠ ثانية — نكمل ولا نسيب؟</p>
+      <div class="timeup-actions">
+        <button id="keep-btn" class="btn primary small" type="button">نكمل</button>
+        <button id="bye-btn" class="btn ghost small" type="button">نسيب</button>
+      </div>
+    </div>
+
+    <div id="searching" class="searching hidden">
+      <div class="spinner"></div>
+      <p id="searching-text">بندور على غريب…</p>
+      <div class="searching-actions">
+        <button id="new-stranger" class="btn primary small hidden" type="button">غريب جديد</button>
+        <button id="cancel-search" class="btn ghost small" type="button">رجوع</button>
+      </div>
+    </div>
+
+    <form id="composer" class="composer">
+      <input id="msg-input" type="text" placeholder="اكتب رسالتك…" maxlength="500" autocomplete="off" enterkeyhint="send">
+      <button class="btn primary send" type="submit" aria-label="إرسال">إرسال</button>
+    </form>
+  </section>
+
+  <!-- ===== ورقة الإجراءات ===== -->
+  <div id="sheet" class="sheet-wrap hidden">
+    <div class="sheet">
+      <div class="sheet-head" id="sheet-head">إجراءات</div>
+      <button class="sheet-item" data-act="shot" type="button">اعمل لقطة للجملة دي</button>
+      <button class="sheet-item danger" data-act="report" type="button">بلاغ عن المستخدم</button>
+      <button class="sheet-item" data-act="block" type="button">حجب المستخدم</button>
+      <button class="sheet-item" data-act="close" type="button">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- ===== مودال البلاغ ===== -->
+  <div id="report-modal" class="sheet-wrap hidden">
+    <div class="sheet">
+      <div class="sheet-head">سبب البلاغ</div>
+      <div class="reasons">
+        <label><input type="radio" name="reason" value="مضايقة أو سب" checked> مضايقة أو سب</label>
+        <label><input type="radio" name="reason" value="محتوى جنسي"> محتوى جنسي</label>
+        <label><input type="radio" name="reason" value="تحرش"> تحرش</label>
+        <label><input type="radio" name="reason" value="سبام أو إعلانات"> سبام أو إعلانات</label>
+        <label><input type="radio" name="reason" value="محتوى يخص قُصّر"> محتوى يخص قُصّر</label>
+      </div>
+      <button id="send-report" class="btn primary" type="button">إرسال البلاغ</button>
+      <button class="sheet-item" data-act="close" type="button">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- ===== مودال الدعوة ===== -->
+  <div id="invite-modal" class="sheet-wrap hidden">
+    <div class="sheet">
+      <div class="sheet-head">اعزم صاحبك على الغرفة</div>
+      <input id="invite-link" type="text" readonly>
+      <button id="copy-invite" class="btn primary" type="button">انسخ اللينك</button>
+      <button id="share-invite" class="btn ghost" type="button">مشاركة</button>
+      <button class="sheet-item" data-act="close" type="button">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- ===== مودال اللقطة ===== -->
+  <div id="shot-modal" class="sheet-wrap hidden">
+    <div class="sheet">
+      <div class="sheet-head">لقطة من المحادثة — من غير أسماء</div>
+      <img id="shot-img" alt="لقطة من المحادثة">
+      <button id="shot-download" class="btn primary" type="button">نزّل الصورة</button>
+      <button id="shot-share" class="btn ghost" type="button">شارك</button>
+      <button class="sheet-item" data-act="close" type="button">إلغاء</button>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
