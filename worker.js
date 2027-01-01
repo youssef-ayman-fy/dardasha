@@ -5,7 +5,10 @@
 //   everything else         -> the built single-page app, served from static.js
 // ============================================================================
 
-import STATIC from './static.js';
+import CODE from './static.js';
+import BIN from './textures.js';
+
+const STATIC = { ...CODE, ...BIN };
 export { Chat } from './hub.js';
 
 const HTML_HEADERS = {
