@@ -5,7 +5,7 @@
 //   everything else         -> the built single-page app, served from static.js
 // ============================================================================
 
-import CODE from './app7.js';
+import CODE from './app8.js';
 import BIN from './textures.js';
 
 const STATIC = { ...CODE, ...BIN };
