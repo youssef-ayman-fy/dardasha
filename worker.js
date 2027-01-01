@@ -61,6 +61,10 @@ function assetResponse(path, request, map = STATIC) {
     etag,
     'x-content-type-options': 'nosniff'
   };
+  if (item.enc) {
+    headers['content-encoding'] = item.enc;
+    headers['vary'] = 'accept-encoding';
+  }
   if (request && request.headers.get('if-none-match') === etag) {
     return new Response(null, { status: 304, headers });
   }
