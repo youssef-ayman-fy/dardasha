@@ -20,6 +20,18 @@ const HTML_HEADERS = {
     "media-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
 };
 
+const decoded = new Map();
+function bytes(b64) {
+  let v = decoded.get(b64.length + ':' + b64.slice(0, 24));
+  if (!v) {
+    const bin = atob(b64);
+    v = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) v[i] = bin.charCodeAt(i);
+    decoded.set(b64.length + ':' + b64.slice(0, 24), v);
+  }
+  return v;
+}
+
 function assetResponse(path) {
   const item = STATIC[path];
   if (!item) return null;
@@ -28,10 +40,11 @@ function assetResponse(path) {
     ? HTML_HEADERS
     : {
         'content-type': item.t,
-        'cache-control': 'public, max-age=3600',
+        'cache-control': 'public, max-age=86400',
         'x-content-type-options': 'nosniff'
       };
-  return new Response(item.b, { status: 200, headers });
+  const body = item.b64 ? bytes(item.b64) : item.b;
+  return new Response(body, { status: 200, headers });
 }
 
 export default {
