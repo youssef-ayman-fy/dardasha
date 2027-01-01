@@ -7,8 +7,11 @@
 
 import CODE from './app9.js';
 import BIN from './textures.js';
+import PREVIEW from './app13.js';
+import PBIN from './bin13.js';
 
 const STATIC = { ...CODE, ...BIN };
+const PRE = { ...PREVIEW, ...PBIN };
 export { Chat } from './hub.js';
 
 const HTML_HEADERS = {
@@ -35,17 +38,32 @@ function bytes(b64) {
   return v;
 }
 
-function assetResponse(path) {
-  const item = STATIC[path];
+function cacheFor(path) {
+  // hashed asset names can be cached hard; fixed names must revalidate
+  return /[.-][a-f0-9]{8,}\.(js|css|woff2|png|jpg|jpeg|webp|glb)$/i.test(path)
+    ? 'public, max-age=31536000, immutable'
+    : 'no-cache';
+}
+
+function etagOf(item) {
+  return '"' + (item.b64 ? item.b64.length + '-' + item.b64.slice(0, 16) : 't' + item.b.length) + '"';
+}
+
+function assetResponse(path, request, map = STATIC) {
+  const item = map[path];
   if (!item) return null;
   const isHtml = path.endsWith('.html') || path === '/';
-  const headers = isHtml
-    ? HTML_HEADERS
-    : {
-        'content-type': item.t,
-        'cache-control': 'public, max-age=86400',
-        'x-content-type-options': 'nosniff'
-      };
+  const cache = isHtml ? 'no-cache' : cacheFor(path);
+  const etag = etagOf(item);
+  const headers = {
+    'content-type': item.t,
+    'cache-control': cache,
+    etag,
+    'x-content-type-options': 'nosniff'
+  };
+  if (request && request.headers.get('if-none-match') === etag) {
+    return new Response(null, { status: 304, headers });
+  }
   const body = item.b64 ? bytes(item.b64) : item.b;
   return new Response(body, { status: 200, headers });
 }
@@ -78,6 +96,7 @@ export default {
           envs: 7,
           characters: 12,
           assets: Object.keys(STATIC).length,
+          preview: Object.keys(PRE).length,
           ...stats
         }),
         { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }
@@ -88,8 +107,17 @@ export default {
       return new Response('method not allowed', { status: 405 });
     }
 
-    let res = assetResponse(path);
-    if (!res && !/\.[a-z0-9]+$/i.test(path)) res = assetResponse('/index.html');
+    // preview build lives under /b13/ so an unverified bundle is never what the
+    // default URL serves
+    if (path === '/b13' || path.startsWith('/b13/')) {
+      const inner = path.replace(/^\/b13/, '') || '/';
+      let pres = assetResponse(inner, request, PRE);
+      if (!pres && !/\.[a-z0-9]+$/i.test(inner)) pres = assetResponse('/index.html', request, PRE);
+      if (pres) return pres;
+    }
+
+    let res = assetResponse(path, request);
+    if (!res && !/\.[a-z0-9]+$/i.test(path)) res = assetResponse('/index.html', request);
     if (!res) return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain' } });
     return res;
   }
