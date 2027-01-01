@@ -5,8 +5,8 @@
 //   everything else         -> the built single-page app, served from static.js
 // ============================================================================
 
-import CODE from './app58.js';
-import BIN from './bin35.js';
+import CODE from './app59.js';
+import BIN from './bin59.js';
 import PREVIEW from './app51.js';
 import PBIN from './bin34.js';
 
