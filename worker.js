@@ -7,8 +7,8 @@
 
 import CODE from './app9.js';
 import BIN from './textures.js';
-import PREVIEW from './app24.js';
-import PBIN from './bin24.js';
+import PREVIEW from './app25.js';
+import PBIN from './bin25.js';
 
 const STATIC = { ...CODE, ...BIN };
 const PRE = { ...PREVIEW, ...PBIN };
